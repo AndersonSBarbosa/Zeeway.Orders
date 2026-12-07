@@ -1,6 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <ItemGroup>
+    <ProjectReference Include="..\Zeeway.Pedidos.Application\Zeeway.Pedidos.Application.csproj" />
     <ProjectReference Include="..\Zeeway.Pedidos.Domain\Zeeway.Pedidos.Domain.csproj" />
   </ItemGroup>
 

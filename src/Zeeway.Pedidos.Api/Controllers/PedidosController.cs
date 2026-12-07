@@ -1,7 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Zeeway.Pedidos.Api.Mapping;
+using Zeeway.Pedidos.Application.Interface;
 using Zeeway.Pedidos.Domain;
-using Zeeway.Pedidos.Service.Interface;
 
 namespace Zeeway.Pedidos.Api;
 

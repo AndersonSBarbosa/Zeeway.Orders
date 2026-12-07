@@ -17,9 +17,9 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\Zeeway.Pedidos.Application\Zeeway.Pedidos.Application.csproj" />
     <ProjectReference Include="..\Zeeway.Pedidos.Domain\Zeeway.Pedidos.Domain.csproj" />
     <ProjectReference Include="..\Zeeway.Pedidos.Infrastructure\Zeeway.Pedidos.Infrastructure.csproj" />
-    <ProjectReference Include="..\Zeeway.Pedidos.Service\Zeeway.Pedidos.Service.csproj" />
   </ItemGroup>
 
 </Project>

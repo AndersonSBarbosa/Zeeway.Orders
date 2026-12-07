@@ -7,8 +7,11 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="8.0.1" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\Zeeway.Pedidos.Domain\Zeeway.Pedidos.Domain.csproj" />
-    <ProjectReference Include="..\Zeeway.Pedidos.Infrastructure\Zeeway.Pedidos.Infrastructure.csproj" />
   </ItemGroup>
 
 </Project>

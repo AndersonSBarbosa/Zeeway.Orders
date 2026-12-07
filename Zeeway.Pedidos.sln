@@ -9,7 +9,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Zeeway.Pedidos.Domain", "sr
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Zeeway.Pedidos.Infrastructure", "src\Zeeway.Pedidos.Infrastructure\Zeeway.Pedidos.Infrastructure.csproj", "{CF1FF37D-B222-4068-8FCB-9BB1F293CE16}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Zeeway.Pedidos.Service", "src\Zeeway.Pedidos.Service\Zeeway.Pedidos.Service.csproj", "{9F092E70-12DF-4AC8-BF8E-39D132436A54}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Zeeway.Pedidos.Application", "src\Zeeway.Pedidos.Application\Zeeway.Pedidos.Application.csproj", "{9F092E70-12DF-4AC8-BF8E-39D132436A54}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Zeeway.Pedidos.UnitTests", "tests\Zeeway.Pedidos.UnitTests\Zeeway.Pedidos.UnitTests.csproj", "{B54ACBE7-A9CC-4DCF-9A51-ACBDECF457A3}"
 EndProject

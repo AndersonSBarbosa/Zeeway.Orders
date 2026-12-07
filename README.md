@@ -22,6 +22,11 @@ src/
 │   ├── Middleware/
 │   ├── Models/
 │   └── Program.cs
+├── Zeeway.Pedidos.Application/
+│   ├── Abstractions/
+│   ├── Interface/
+│   ├── PagamentoWebhookService.cs
+│   └── PedidoService.cs
 ├── Zeeway.Pedidos.Domain/
 │   ├── Base.cs
 │   ├── IdempotencyRecord.cs
@@ -31,16 +36,11 @@ src/
 │   └── PedidoStatus.cs
 ├── Zeeway.Pedidos.Infrastructure/
 │   ├── db/
-│   ├── Interface/
 │   ├── Migrations/
 │   ├── Model/
 │   ├── Repository/
 │   ├── Security/
 │   └── PagamentoGatewayClient.cs
-└── Zeeway.Pedidos.Service/
-    ├── Interface/
-    ├── PagamentoWebhookService.cs
-    └── PedidoService.cs
 tests/
 ├── Zeeway.Pedidos.IntegrationTests/
 │   ├── DatabaseSchemaCompatibilityTests.cs
@@ -49,12 +49,19 @@ tests/
     └── PedidoStateMachineTests.cs
 ```
 
-- `Zeeway.Pedidos.Api` - endpoints HTTP, controllers, mapeamento e middleware.
-- `Zeeway.Pedidos.Service` - casos de uso e orquestracao de pedidos e webhooks.
+- `Zeeway.Pedidos.Api` - endpoints HTTP, controllers, mapeamento, middleware e composicao das dependencias.
+- `Zeeway.Pedidos.Application` - casos de uso e contratos de persistencia, pagamento e seguranca.
 - `Zeeway.Pedidos.Domain` - entidades e regras de dominio.
 - `Zeeway.Pedidos.Infrastructure` - persistencia, migrations e integracao com gateway.
 - `Zeeway.Pedidos.UnitTests` - testes unitarios.
 - `Zeeway.Pedidos.IntegrationTests` - testes da API e compatibilidade do banco.
+
+### Direcao das dependencias
+
+- `Domain` nao depende das outras camadas.
+- `Application` depende apenas de `Domain` e declara as portas usadas pelos casos de uso.
+- `Infrastructure` implementa essas portas e depende de `Application` e `Domain`.
+- `Api` e a camada de entrada e o composition root: conecta `Application` a `Infrastructure`.
 
 Os nomes internos foram padronizados para `Pedidos` e `Pagamentos`; os contratos
 JSON e os nomes de tabelas/colunas existentes foram mantidos para preservar compatibilidade.

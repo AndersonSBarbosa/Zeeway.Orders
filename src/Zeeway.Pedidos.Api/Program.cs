@@ -5,14 +5,16 @@ using Zeeway.Pedidos.Api;
 using Zeeway.Pedidos.Api.Logging;
 using Zeeway.Pedidos.Api.Middleware;
 using Zeeway.Pedidos.Api.Models;
+using Zeeway.Pedidos.Application;
+using Zeeway.Pedidos.Application.Abstractions.Payments;
+using Zeeway.Pedidos.Application.Abstractions.Persistence;
+using Zeeway.Pedidos.Application.Abstractions.Security;
+using Zeeway.Pedidos.Application.Interface;
 using Zeeway.Pedidos.Infrastructure;
 using Zeeway.Pedidos.Infrastructure.db;
-using Zeeway.Pedidos.Infrastructure.Interface;
 using Zeeway.Pedidos.Infrastructure.Model;
 using Zeeway.Pedidos.Infrastructure.Repository;
 using Zeeway.Pedidos.Infrastructure.Security;
-using Zeeway.Pedidos.Service;
-using Zeeway.Pedidos.Service.Interface;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Logging.AddProvider(
@@ -28,6 +30,7 @@ builder.Services.AddSwaggerGen(options =>
 builder.Services.AddProblemDetails();
 builder.Services.AddScoped<IPedidoService, PedidoService>();
 builder.Services.AddScoped<IPagamentoWebhookService, PagamentoWebhookService>();
+builder.Services.AddScoped<IPedidoRepository, PedidoRepository>();
 builder.Services.AddScoped<IPagamentoWebhookRepository, PagamentoWebhookRepository>();
 builder.Services.AddSingleton<IWebhookSignatureValidator>(
     new WebhookSignatureValidator(builder.Configuration["PaymentGateway:WebhookSecret"]));

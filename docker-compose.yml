@@ -16,6 +16,7 @@ services:
   api:
     build: .
     environment:
+      ASPNETCORE_ENVIRONMENT: Development
       ConnectionStrings__Orders: Host=postgres;Port=5432;Database=zeeway_orders;Username=zeeway;Password=zeeway
       PaymentGateway__WebhookSecret: development-webhook-secret
       PaymentGateway__UseFakeGateway: "true"

@@ -1,6 +1,6 @@
 using Zeeway.Pedidos.Domain;
 
-namespace Zeeway.Pedidos.Infrastructure.Interface;
+namespace Zeeway.Pedidos.Application.Abstractions.Persistence;
 
 public interface IPagamentoWebhookRepository
 {

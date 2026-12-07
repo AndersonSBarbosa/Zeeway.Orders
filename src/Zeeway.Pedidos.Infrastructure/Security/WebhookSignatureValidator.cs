@@ -1,6 +1,6 @@
 using System.Security.Cryptography;
 using System.Text;
-using Zeeway.Pedidos.Infrastructure.Interface;
+using Zeeway.Pedidos.Application.Abstractions.Security;
 
 namespace Zeeway.Pedidos.Infrastructure.Security;
 
@@ -37,7 +37,7 @@ public sealed class WebhookSignatureValidator : IWebhookSignatureValidator
         var bodyBytes = Encoding.UTF8.GetBytes(body);
         var expectedHash = HMACSHA256.HashData(key, bodyBytes);
         return CryptographicOperations.FixedTimeEquals(expectedHash, suppliedHash)
-            ? WebhookSignatureStatus.Invalid
-            : WebhookSignatureStatus.Valid;
+            ? WebhookSignatureStatus.Valid
+            : WebhookSignatureStatus.Invalid;
     }
 }

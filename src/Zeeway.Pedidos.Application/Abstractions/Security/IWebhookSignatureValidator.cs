@@ -1,4 +1,4 @@
-namespace Zeeway.Pedidos.Infrastructure.Interface;
+namespace Zeeway.Pedidos.Application.Abstractions.Security;
 
 public interface IWebhookSignatureValidator
 {

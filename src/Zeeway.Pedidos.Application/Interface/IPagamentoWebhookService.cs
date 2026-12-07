@@ -1,4 +1,4 @@
-namespace Zeeway.Pedidos.Service.Interface;
+namespace Zeeway.Pedidos.Application.Interface;
 
 public interface IPagamentoWebhookService
 {

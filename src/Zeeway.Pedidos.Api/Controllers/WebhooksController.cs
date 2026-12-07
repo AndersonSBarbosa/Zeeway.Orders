@@ -1,6 +1,6 @@
 using System.Text;
 using Microsoft.AspNetCore.Mvc;
-using Zeeway.Pedidos.Service.Interface;
+using Zeeway.Pedidos.Application.Interface;
 
 namespace Zeeway.Pedidos.Api;
 

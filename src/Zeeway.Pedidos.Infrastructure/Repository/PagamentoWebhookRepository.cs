@@ -1,7 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Zeeway.Pedidos.Domain;
+using Zeeway.Pedidos.Application.Abstractions.Persistence;
 using Zeeway.Pedidos.Infrastructure.db;
-using Zeeway.Pedidos.Infrastructure.Interface;
 
 namespace Zeeway.Pedidos.Infrastructure.Repository;
 
@@ -21,7 +21,6 @@ public sealed class PagamentoWebhookRepository : IPagamentoWebhookRepository
     public Task<Pedido?> GetPedidoAsync(Guid pedidoId, CancellationToken cancellationToken)
     {
         return _db.Pedidos
-            .AsNoTracking()
             .SingleOrDefaultAsync(x => x.Id == pedidoId, cancellationToken);
     }
 

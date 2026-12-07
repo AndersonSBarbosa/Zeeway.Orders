@@ -1,5 +1,5 @@
 using System.Net.Http.Json;
-using Zeeway.Pedidos.Infrastructure.Interface;
+using Zeeway.Pedidos.Application.Abstractions.Payments;
 using Zeeway.Pedidos.Infrastructure.Model;
 
 namespace Zeeway.Pedidos.Infrastructure;
@@ -10,11 +10,17 @@ public sealed class PagamentoGatewayClient : IPagamentoGatewayClient
 
     public PagamentoGatewayClient(HttpClient httpClient) => _httpClient = httpClient;
 
-    public async Task<CreatePagamentoResponse> CreatePagamentoAsync(CreatePagamentoRequest request, CancellationToken cancellationToken)
+    public async Task<string> CreatePagamentoAsync(
+        Guid pedidoId,
+        decimal valor,
+        string emailCliente,
+        CancellationToken cancellationToken)
     {
+        var request = new CreatePagamentoRequest(pedidoId, valor, emailCliente);
         using var response = await _httpClient.PostAsJsonAsync("/payments", request, cancellationToken);
         response.EnsureSuccessStatusCode();
-        return await response.Content.ReadFromJsonAsync<CreatePagamentoResponse>(cancellationToken: cancellationToken)
+        var result = await response.Content.ReadFromJsonAsync<CreatePagamentoResponse>(cancellationToken: cancellationToken)
             ?? throw new InvalidOperationException("Gateway de pagamento retornou uma resposta vazia.");
+        return result.PagamentoId;
     }
 }
